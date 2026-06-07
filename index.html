@@ -1341,16 +1341,15 @@ body {
       const result = await res.json();
       if (result.ok) {
         form.reset();
-        showThanks();
+        window.location.href = 'thanks.html';
       } else {
         alert('Ошибка отправки. Позвоните нам: 8 (906) 050-95-58');
       }
     } catch(err) {
       console.error('send error:', err);
-      // Даже если запрос упал — показываем спасибо
-      // (заявка могла записаться до ошибки сети)
+      // Даже если запрос упал — редиректим
       form.reset();
-      showThanks();
+      window.location.href = 'thanks.html';
     } finally {
       btn.disabled = false;
       btn.textContent = origText;
